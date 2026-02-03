@@ -1,0 +1,13 @@
+# Below is from controlM SOP to configure the automatic startup procedure for Upgraded Control-M/Agent
+# ini file
+[Unit]
+Description=Control-M Agent
+
+[Service]
+Type=forking
+RemainAfterExit=yes
+ExecStart={{ controlm_home }}/ctm/scripts/rc.agent_user start
+ExecStop={{ controlm_home }}/ctm/scripts/rc.agent_user stop
+
+[Install]
+WantedBy=multi-user.target
