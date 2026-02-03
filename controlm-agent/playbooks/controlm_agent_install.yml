@@ -1,0 +1,6 @@
+# Main Playbook
+- name: Control-M Agent Install or Upgrade
+  hosts: controlm_agents
+  become: yes
+  roles:
+    - cotrolm_agent
