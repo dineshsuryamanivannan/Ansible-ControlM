@@ -1,0 +1,34 @@
+# Performs the actual installation or upgrade: Extract package / Stop agent / Run setup.sh -silent
+
+- name: Copy Control-M package
+  copy:  # copy ansible module is used to copy the Control-M Agent installation package from the Ansible controller to the target server and makes the file executable by adding permissions.
+    src: "{{ controlm_package }}"
+    dest: "{{ controlm_home }}/"
+    mode: '0755'
+
+- name: Extract Control-M package
+  unarchive: # unarchive ansible module is used to Extracts the Control-M installation media on the target host.
+    src: "{{ controlm_home }}/{{ controlm_package }}"
+    dest: "{{ controlm_home }}"
+    remote_src: yes
+# above cmd checks that if file already exists on the remote host then do not copy again so after executing the play the directory changes to /controlm/agt/DRKAI.9.0.20_Linux-x86_64/
+
+- name: Run CheckReq
+  command: ./runCheckReq.sh -product=AGENT -memory_model=SMALL -database=ORACLE  # Runs Control-M prerequisite validation scripts from the controlM SOP.
+  args:
+    chdir: "{{ controlm_home }}/{{ controlm_dir }}/CheckReq"
+# the manual equivalent of above play is cd /controlm/agt/DRKAI.9.0.20_Linux-x86_64/CheckReq
+
+- name: Stop agent if running
+  command: ./shut-ag # command ansible module is used Stops the running Control-M Agent before upgrade if already present ad this cmd is from controlM POC.
+  args:
+    chdir: "{{ controlm_home }}/ctm/scripts"
+  ignore_errors: yes  # ignore errors is used to do Fresh install → agent not running & Upgrade → agent stops
+
+- name: Run Control-M installer
+  command: ./setup.sh -silent  # Installs or upgrades Control-M Agent in silent mode.
+  args:
+    chdir: "{{ controlm_home }}/{{ controlm_dir }}"
+
+# Why -silent : No interactive prompts / Required for automation / Uses pre-defined or default responses
+# What happens internally : Detects fresh install or upgrade / Installs agent binaries / Applies fix packs automatically
