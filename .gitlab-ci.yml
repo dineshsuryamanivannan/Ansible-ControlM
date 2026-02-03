@@ -1,2 +1,7 @@
-tags:
-  - ansible
+stages:
+  - test
+
+runner_check:
+  stage: test
+  script:
+    - echo "Runner is working"
