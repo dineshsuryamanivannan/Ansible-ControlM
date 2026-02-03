@@ -4,8 +4,8 @@
 # vi CONFIG.dat
 # chmod -R 775 /controlm/agt/ctm
 # Jinja2 template that dynamically generates CONFIG.dat file as per the controlM SOP
-Template: /templates/CONFIG.dat.j2 # template ansible module is used to generates and deploys the final CONFIG.dat file on the agent
-- name: Update the CONFIG file
+Template: /controlm/controlm-agent/roles/controlm_agent/templates/CONFIG.dat.j2 # template ansible module is used to generates and deploys the final CONFIG.dat file on the agent
+- name: Update the config file
   template:
     src: CONFIG.dat.j2
     dest: "{{ controlm_home }}/ctm/data/CONFIG.dat"
