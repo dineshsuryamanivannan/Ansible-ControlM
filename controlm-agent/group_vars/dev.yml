@@ -1,0 +1,20 @@
+# DEV Environment Variables
+env: dev
+controlm_home: /controlm/agt # base installation directory for the Control-M Agent ie root directory where the Control-M Agent software is installed
+ctm_user: ctmagent # Linux user account that owns and runs the Control-M Agent.
+ctm_group: controlm # primary Linux group for the Control-M Agent user
+
+# Files under ctm/ typically owned by: ctmagent:controlm
+controlm_package: DRKAI.9.0.20.200_Linux-x86_64.z  # compressed installation pkg for the Control-M Agent
+controlm_dir: DRKAI.9.0.20_Linux-x86_64  # directory created after extracting the installation package
+
+primary_ctm_server: le1ctmsrvad003.controlm-dev.int.iag.cloud
+secondary_ctm_server: le1ctmsrvad004.controlm-dev.int.iag.cloud
+
+agent_to_server_port: 7021
+server_to_agent_port: 7020
+
+# To update Agent Protocol Version to match CTM Server
+protocol_version: 13
+tracker_event_port: 7110
+log_keep_days: 5
