@@ -1,10 +1,21 @@
 stages:
   - validate
-  - build
-  - test
-  - deploy
 
-test_runner:
+variables:
+  ANSIBLE_HOST_KEY_CHECKING: "False"
+
+before_script:
+  - pip install --no-cache-dir ansible ansible-lint yamllint
+  - ansible --version
+  - ansible-lint --version
+  - yamllint --version
+
+yaml_validation:
   stage: validate
   script:
-    - echo "Runner is working!"
+    - yamllint .
+
+ansible_syntax_check_dev:
+  stage: validate
+  script:
+    - ansible-playbook -i /controlm/controlm-agent/inventory/dev/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml --syntax-check
