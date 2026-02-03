@@ -1,0 +1,25 @@
+# Manages the Control-M Agent service: Create systemd unit / Enable service / start or restart agent
+# This replaces the below manual steps from controlM SOP
+# cd /etc/systemd/system
+# vi ctmag.service
+# systemctl daemon-reload
+# systemctl enable ctmag.service
+# systemctl start ctmag.service
+
+Template: /templates/ctmag.service.j2
+- name: Install systemd service
+  template:  # template ansible moduel is used to deploy the systemd unit file
+    src: ctmag.service.j2
+    dest: /etc/systemd/system/ctmag.service
+    mode: '0644'
+
+#  The below task replaces the below manual step in the controlM SOP. 
+# systemctl daemon-reload
+# systemctl enable ctmag
+# systemctl start ctmag
+- name: Reload and start service
+  systemd:   # systemd is a Linux service manager that Ansible controls
+    name: ctmag
+    enabled: yes
+    state: started
+    daemon_reload: yes
