@@ -1,0 +1,18 @@
+# Configures the Control-M Agent after installation: Deploy CONFIG.dat / Set ports / Set server endpoints / Fix permissions
+# Manages agent communication configuration and directly maps the manual steps from comtrolM SOP
+# cd /controlm/agt/ctm/data
+# vi CONFIG.dat
+# chmod -R 775 /controlm/agt/ctm
+# Jinja2 template that dynamically generates CONFIG.dat file as per the controlM SOP
+Template: /templates/CONFIG.dat.j2 # template ansible module is used to generates and deploys the final CONFIG.dat file on the agent
+- name: Update the CONFIG file
+  template:
+    src: CONFIG.dat.j2
+    dest: "{{ controlm_home }}/ctm/data/CONFIG.dat"
+
+# correct permissions on the Control-M Agent runtime directory.
+- name: Fix permissions
+  file:    # file ansible module is used to ensures correct permissions on all agent file
+    path: "{{ controlm_home }}/ctm"
+    recurse: yes  # recurse applies permissions to Directories / Files / Scripts / Binaries. This prevents Random job failures / Script execution errors / Permission-denied issues
+    mode: '0775'
