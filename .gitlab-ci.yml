@@ -1,3 +1,9 @@
+stages:
+  - validate
+  - build
+  - test
+  - deploy
+
 test_runner:
   stage: validate
   script:
