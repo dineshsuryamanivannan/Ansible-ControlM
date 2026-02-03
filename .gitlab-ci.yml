@@ -19,3 +19,26 @@ ansible_syntax_check_dev:
   stage: validate
   script:
     - ansible-playbook -i /controlm/controlm-agent/inventory/dev/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml --syntax-check
+
+ansible_syntax_check_prod:
+  stage: validate
+  script:
+    - ansible-playbook -i /controlm/controlm-agent/inventory/prod/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml --syntax-check
+
+inventory_validation:
+  stage: validate
+  script:
+    - ansible-inventory -i inventory/dev/hosts.yml --list
+    - ansible-inventory -i inventory/prod/hosts.yml --list
+
+ansible_lint:
+  stage: validate
+  script:
+    - ansible-lint
+
+dry_run_dev:
+  stage: validate
+  script:
+    - ansible-playbook  -i /controlm/controlm-agent/inventory/dev/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml   --check
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main"
