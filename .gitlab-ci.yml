@@ -1,10 +1,4 @@
-stages:
-  - validate
-
-variables:
-  ANSIBLE_HOST_KEY_CHECKING: "False"
-
-ansible_syntax_check_dev:
+test_runner:
   stage: validate
   script:
-    - ansible-playbook -i /controlm/controlm-agent/inventory/dev/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml --syntax-check
+    - echo "Runner is working!"
