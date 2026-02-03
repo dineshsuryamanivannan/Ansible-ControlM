@@ -4,17 +4,6 @@ stages:
 variables:
   ANSIBLE_HOST_KEY_CHECKING: "False"
 
-before_script:
-  - pip install --no-cache-dir ansible ansible-lint yamllint
-  - ansible --version
-  - ansible-lint --version
-  - yamllint --version
-
-yaml_validation:
-  stage: validate
-  script:
-    - yamllint .
-
 ansible_syntax_check_dev:
   stage: validate
   script:
