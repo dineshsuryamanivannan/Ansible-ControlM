@@ -1,0 +1,7 @@
+# Role Implementation
+- import_tasks: prereq.yml
+- import_tasks: backup.yml
+- import_tasks: install.yml
+- import_tasks: config.yml
+- import_tasks: service.yml
+- import_tasks: validate.yml
