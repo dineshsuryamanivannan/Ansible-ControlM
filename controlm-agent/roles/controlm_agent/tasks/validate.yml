@@ -1,0 +1,10 @@
+# Validates that the installation actually worked: Agent process running / Port listening / ag_diag_comm success
+- name: Validate agent communication
+  become_user: "{{ ctm_user }}"  # Validates Agent is running & Communication with CTM Server 
+  command: ag_diag_comm
+  register: ag_status
+- debug:
+    msg: "{{ ag_status.stdout }}"
+#  This step checks if the Control-M Agent is actually healthy using below cmd as per controlm SOP. Here the ctm_user: ctmagent and stdout → command output
+# su - ctmagent
+# ag_diag_comm
