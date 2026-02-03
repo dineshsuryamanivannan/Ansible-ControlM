@@ -1,39 +1,21 @@
 stages:
-  - lint
-  - deploy
+  - validate
 
 variables:
   ANSIBLE_HOST_KEY_CHECKING: "False"
 
 before_script:
-  - apt-get update -y
-  - apt-get install -y ansible sshpass
+  - pip install --no-cache-dir ansible ansible-lint yamllint
   - ansible --version
+  - ansible-lint --version
+  - yamllint --version
 
-lint:
-  stage: lint
+yaml_validation:
+  stage: validate
   script:
-    - ansible-playbook --syntax-check /controlm/controlm-agent/playbooks/controlm_agent_install.yml
-  only:
-    - branches
+    - yamllint .
 
-deploy_dev:
-  stage: deploy
+ansible_syntax_check_dev:
+  stage: validate
   script:
-    - ansible-playbook /controlm/controlm-agent/playbooks/controlm_agent_install.yml /
-      -i /controlm/controlm-agent/inventory/dev/hosts.yml
-  environment:
-    name: dev
-  only:
-    - develop
-
-deploy_prod:
-  stage: deploy
-  script:
-    - ansible-playbook /controlm/controlm-agent/playbooks/controlm_agent_install.yml /
-      -i /controlm/controlm-agent/inventory/dev/hosts.yml
-  environment:
-    name: prod
-  only:
-    - main
-  when: manual
+    - ansible-playbook -i /controlm/controlm-agent/inventory/dev/hosts.yml /controlm/controlm-agent/playbooks/controlm_agent_install.yml --syntax-check
