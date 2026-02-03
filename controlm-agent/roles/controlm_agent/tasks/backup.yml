@@ -1,0 +1,11 @@
+# Creates a backup of existing Control-M Agent, if present.
+- name: Check existing agent
+  stat:     # stat is ansible built-in module used to check the state of a file or directory on a remote host.
+    path: "{{ controlm_home }}/ctm"  # actual Control-M Agent runtime directory.
+  register: agent_present
+
+- name: Backup existing agent
+  archive:  # Archive ansible module is used to creates a compressed backup of the entire Control-M directory only if agent exists.
+    path: "{{ controlm_home }}"
+    dest: /tmp/ctm_backup_{{ ansible_date_time.date }}.tar  # This cmd defines where and how the backup is saved ie ex:/tmp/ctm_backup_2026-02-03.tar
+  when: agent_present.stat.exists   # Checks whether the Control-M Agent is already installed by using the result captured in the register (agent_present) of previous stat module
