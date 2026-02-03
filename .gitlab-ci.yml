@@ -5,6 +5,6 @@ stages:
   - deploy
 
 test_runner:
-  stage: validate
+  stage: test
   script:
     - echo "Runner is working!"
