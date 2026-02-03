@@ -1,0 +1,16 @@
+# Loads and executes prerequisite checks such as OS packages / Kernel params / Disk space / runCheckReq.sh
+# file module is used to manage files/directories/permissions Note: Give write permission (755) to ctm directory as per controlM POC 
+# User module is used to creates the Control-M Agent operating system user.
+# sets /bin/bash as the default login shell for the user being created (here the user is ctmagent)
+
+- name: Create Control-M home
+  file:
+    path: "{{ controlm_home }}"
+    state: directory
+    mode: '0755'
+
+- name: Create Control-M user
+  user:
+    name: "{{ ctm_user }}"
+    home: "{{ controlm_home }}"
+    shell: /bin/bash
