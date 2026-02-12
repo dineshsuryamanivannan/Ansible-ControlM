@@ -4,15 +4,19 @@
 # vi CONFIG.dat
 # chmod -R 775 /controlm/agt/ctm
 # Jinja2 template that dynamically generates CONFIG.dat file as per the controlM SOP
-Template: /controlm/controlm-agent/roles/controlm_agent/templates/CONFIG.dat.j2 # template ansible module is used to generates and deploys the final CONFIG.dat file on the agent
-- name: Update the config file
+Template: /templates/CONFIG.dat.j2 # template ansible module is used to generates and deploys the final CONFIG.dat file on the agent
+- name: Update the CONFIG file
   template:
     src: CONFIG.dat.j2
     dest: "{{ controlm_home }}/ctm/data/CONFIG.dat"
+    owner: "{{ ctm_user }}"
+    group: "{{ ctm_group }}"
 
 # correct permissions on the Control-M Agent runtime directory.
 - name: Fix permissions
   file:    # file ansible module is used to ensures correct permissions on all agent file
     path: "{{ controlm_home }}/ctm"
     recurse: yes  # recurse applies permissions to Directories / Files / Scripts / Binaries. This prevents Random job failures / Script execution errors / Permission-denied issues
+    owner: "{{ ctm_user }}"
+    group: "{{ ctm_group }}"
     mode: '0775'

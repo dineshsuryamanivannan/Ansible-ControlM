@@ -29,6 +29,7 @@
   command: ./setup.sh -silent  # Installs or upgrades Control-M Agent in silent mode.
   args:
     chdir: "{{ controlm_home }}/{{ controlm_dir }}"
+    creates: "{{ controlm_home }}/ctm"             # package idempotency check prevents package reinstall  
 
 # Why -silent : No interactive prompts / Required for automation / Uses pre-defined or default responses
 # What happens internally : Detects fresh install or upgrade / Installs agent binaries / Applies fix packs automatically
